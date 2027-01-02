@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-electric: #1769FF;
+  --color-electric-dark: #0E50CC;
+  --color-sport-orange: #FF8A26;
+  --color-sport-yellow: #FFC83D;
+  --color-fresh-green: #38B66B;
+  --color-deep-navy: #142B4A;
+  --color-sky-soft: #E9F4FF;
+  --color-canvas: #F5F8FC;
+  --color-sport-purple: #7956D8;
+  --color-sport-coral: #FF647C;
+  --color-sport-turquoise: #32C7C5;
+}
+
+:root {
+  --pjok-primary: #1769FF;
+  --pjok-accent: #FF8A26;
+  --pjok-navy: #142B4A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    background-color: #F5F8FC;
+    color: #142B4A;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes subtle-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: subtle-fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes badge-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  65% {
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-badge-pop {
+  animation: badge-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-badge-pop {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom sporty range sliders for Sport Science Lab */
+input[type="range"].pjok-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #DCE6F4;
+  outline: none;
+}
+
+input[type="range"].pjok-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--pjok-primary);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(20, 43, 74, 0.25);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].pjok-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Rich content formatting in Material & News readers */
+.pjok-prose h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.35;
+  color: #142B4A;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+.pjok-prose h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.12rem;
+  color: #142B4A;
+  margin-top: 1.15rem;
+  margin-bottom: 0.45rem;
+}
+.pjok-prose p {
+  margin-bottom: 0.9rem;
+  line-height: 1.72;
+  color: #2B4263;
+}
+.pjok-prose ul {
+  list-style-type: disc;
+  padding-left: 1.4rem;
+  margin-bottom: 1rem;
+  color: #2B4263;
+}
+.pjok-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.4rem;
+  margin-bottom: 1rem;
+  color: #2B4263;
+}
+.pjok-prose li {
+  margin-bottom: 0.38rem;
+  line-height: 1.65;
+}
+.pjok-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.92rem;
+}
+.pjok-prose th,
+.pjok-prose td {
+  border: 1px solid #DCE6F4;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
+.pjok-prose th {
+  background: #E9F4FF;
+  color: #142B4A;
+  font-weight: 600;
+}
+.pjok-prose a {
+  color: #1769FF;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.pjok-prose blockquote {
+  background: #E9F4FF;
+  border-radius: 12px;
+  padding: 0.9rem 1.15rem;
+  margin: 1rem 0;
+  color: #142B4A;
+  font-style: italic;
+}
+
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

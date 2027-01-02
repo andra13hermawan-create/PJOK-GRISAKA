@@ -1,0 +1,6 @@
+{
+  "name": "PJOK Digital",
+  "description": "Platform pembelajaran digital interaktif Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK) untuk SMP dengan kuis gamifikasi, portal berita olahraga, ekstrakurikuler, Sport Science Lab, CMS Admin, dan asisten AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
